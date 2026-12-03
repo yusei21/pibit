@@ -115,10 +115,10 @@
 
   /* Preserva o contraste dos botões, do rodapé e dos acentos limão. */
 :root[data-theme="dark"] .bg-ink { background-color: #222f30; }
-  .bg-lime.text-ink, .bg-lime-deep.text-ink,
+:root[data-theme="dark"] .bg-lime.text-ink, :root[data-theme="dark"] .bg-lime-deep.text-ink,
 :root[data-theme="dark"] .focus\:bg-lime:focus { color: #222f30; }
 :root[data-theme="dark"] .bg-forest-600 { background-color: #426a59; }
-  .text-forest-500, .text-forest-600, .text-forest-700,
+:root[data-theme="dark"] .text-forest-500, :root[data-theme="dark"] .text-forest-600, :root[data-theme="dark"] .text-forest-700,
 :root[data-theme="dark"] .text-forest-800 { color: #a9c9b7; }
 :root[data-theme="dark"] .text-ocean-600 { color: #8dcbe1; }
 :root[data-theme="dark"] .stroke-forest-600 { stroke: #a9c9b7; }
