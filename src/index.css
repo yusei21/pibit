@@ -84,3 +84,44 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Acompanha a preferência do sistema sem JavaScript, inclusive durante a navegação. */
+:root {
+  color-scheme: light;
+  background-color: var(--color-paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-paper: #151e1c;
+    --color-ink: #edf2ee;
+    --color-ink-soft: #b7c6bf;
+    --color-sand: #202c28;
+    --color-sand-200: #2b3933;
+    --color-forest-50: #22322b;
+    --color-forest-200: #40584b;
+    --color-ocean-50: #20343c;
+  }
+
+  /* Superfícies claras e navegação, sem alterar os painéis brancos translúcidos do hero. */
+  .bg-white { background-color: #24312c; }
+  .bg-white\/70 { background-color: rgb(36 49 44 / 0.85); }
+  .hover\:bg-white:hover { background-color: #2e4037; }
+  .hover\:bg-white\/60:hover { background-color: rgb(46 64 55 / 0.85); }
+  .bg-\[\#e9ece9\]\/80 { background-color: rgb(36 49 44 / 0.9); }
+  .ring-white { --tw-ring-color: #24312c; }
+
+  /* Preserva o contraste dos botões, do rodapé e dos acentos limão. */
+  .bg-ink { background-color: #222f30; }
+  .bg-lime.text-ink, .bg-lime-deep.text-ink,
+  .focus\:bg-lime:focus { color: #222f30; }
+  .bg-forest-600 { background-color: #426a59; }
+  .text-forest-500, .text-forest-600, .text-forest-700,
+  .text-forest-800 { color: #a9c9b7; }
+  .text-ocean-600 { color: #8dcbe1; }
+  .stroke-forest-600 { stroke: #a9c9b7; }
+  :focus-visible { outline-color: #8dcbe1; }
+  ::selection { color: #222f30; }
+}
