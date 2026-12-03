@@ -5,8 +5,20 @@
     <link rel="icon" type="image/png" href="./assets/GEA_LOGO.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151e1c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <script>
+      (() => {
+        let preference = 'system'
+        try {
+          const saved = localStorage.getItem('gea-theme')
+          if (['light', 'dark', 'system'].includes(saved)) preference = saved
+        } catch {}
+        const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.themePreference = preference
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#151e1c' : '#f7f7f5'
+      })()
+    </script>
     <meta name="description" content="GEA — Grupo de Pesquisa em Estudos Ambientais do IFMA. Química analítica, compostos orgânicos emergentes e biomonitoramento." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

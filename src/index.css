@@ -86,14 +86,14 @@
 }
 
 
-/* Acompanha a preferência do sistema sem JavaScript, inclusive durante a navegação. */
+/* Tema aplicado pelo seletor ou pela preferência do sistema. */
 :root {
   color-scheme: light;
   background-color: var(--color-paper);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+
+:root[data-theme="dark"] {
     color-scheme: dark;
     --color-paper: #151e1c;
     --color-ink: #edf2ee;
@@ -106,22 +106,22 @@
   }
 
   /* Superfícies claras e navegação, sem alterar os painéis brancos translúcidos do hero. */
-  .bg-white { background-color: #24312c; }
-  .bg-white\/70 { background-color: rgb(36 49 44 / 0.85); }
-  .hover\:bg-white:hover { background-color: #2e4037; }
-  .hover\:bg-white\/60:hover { background-color: rgb(46 64 55 / 0.85); }
-  .bg-\[\#e9ece9\]\/80 { background-color: rgb(36 49 44 / 0.9); }
-  .ring-white { --tw-ring-color: #24312c; }
+:root[data-theme="dark"] .bg-white { background-color: #24312c; }
+:root[data-theme="dark"] .bg-white\/70 { background-color: rgb(36 49 44 / 0.85); }
+:root[data-theme="dark"] .hover\:bg-white:hover { background-color: #2e4037; }
+:root[data-theme="dark"] .hover\:bg-white\/60:hover { background-color: rgb(46 64 55 / 0.85); }
+:root[data-theme="dark"] .bg-\[\#e9ece9\]\/80 { background-color: rgb(36 49 44 / 0.9); }
+:root[data-theme="dark"] .ring-white { --tw-ring-color: #24312c; }
 
   /* Preserva o contraste dos botões, do rodapé e dos acentos limão. */
-  .bg-ink { background-color: #222f30; }
+:root[data-theme="dark"] .bg-ink { background-color: #222f30; }
   .bg-lime.text-ink, .bg-lime-deep.text-ink,
-  .focus\:bg-lime:focus { color: #222f30; }
-  .bg-forest-600 { background-color: #426a59; }
+:root[data-theme="dark"] .focus\:bg-lime:focus { color: #222f30; }
+:root[data-theme="dark"] .bg-forest-600 { background-color: #426a59; }
   .text-forest-500, .text-forest-600, .text-forest-700,
-  .text-forest-800 { color: #a9c9b7; }
-  .text-ocean-600 { color: #8dcbe1; }
-  .stroke-forest-600 { stroke: #a9c9b7; }
-  :focus-visible { outline-color: #8dcbe1; }
-  ::selection { color: #222f30; }
-}
+:root[data-theme="dark"] .text-forest-800 { color: #a9c9b7; }
+:root[data-theme="dark"] .text-ocean-600 { color: #8dcbe1; }
+:root[data-theme="dark"] .stroke-forest-600 { stroke: #a9c9b7; }
+:root[data-theme="dark"] :focus-visible { outline-color: #8dcbe1; }
+:root[data-theme="dark"] ::selection { color: #222f30; }
+

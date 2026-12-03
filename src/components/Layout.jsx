@@ -1,13 +1,51 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Menu, X, ArrowUp, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUp, ArrowUpRight, Sun, Moon, Monitor } from 'lucide-react'
 import { Container, Button } from './ui'
 import { nav, site, docentes } from '../data/content'
 import { motionTokens, reducedTransition } from '../lib/motion'
 
 const ANO = new Date().getFullYear()
 const navPrincipal = nav.filter((n) => n.to !== '/contato')
+
+function ThemeSelector() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.themePreference || 'system')
+  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && media.matches)
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      document.documentElement.dataset.themePreference = theme
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#151e1c' : '#f7f7f5')
+    }
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [theme])
+
+  return (
+    <label className="flex h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-3 text-ink shadow-sm">
+      <ThemeIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="sr-only">Tema do site</span>
+      <select
+        className="min-h-10 cursor-pointer bg-transparent font-mono text-xs text-ink"
+        value={theme}
+        onChange={(event) => {
+          const value = event.target.value
+          setTheme(value)
+          try { localStorage.setItem('gea-theme', value) } catch { /* armazenamento indisponível */ }
+        }}
+      >
+        <option value="system">Sistema</option>
+        <option value="light">Claro</option>
+        <option value="dark">Escuro</option>
+      </select>
+    </label>
+  )
+}
 
 function Header() {
   const { pathname } = useLocation()
@@ -32,12 +70,12 @@ function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3">
-      <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-3 p-3 sm:p-5 lg:px-9">
+      <div className="mx-auto flex max-w-[90rem] items-start justify-between gap-3 p-3 sm:p-5 xl:px-9">
         <Link to="/" aria-label="GEA, página inicial" className="flex h-12 items-center rounded-xl bg-white/95 px-3 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
           <img src={site.logo} alt="" width="100" height="52" className="h-7 w-auto" />
         </Link>
 
-        <nav aria-label="Principal" className={`hidden h-12 items-center gap-0.5 p-1 lg:flex ${pill}`}>
+        <nav aria-label="Principal" className={`hidden h-12 items-center gap-0.5 p-1 xl:flex ${pill}`}>
           {navPrincipal.map((item) => (
             <NavLink
               key={item.to}
@@ -59,17 +97,20 @@ function Header() {
           </NavLink>
         </nav>
 
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeSelector />
         <button
           ref={botaoRef}
           type="button"
           onClick={() => setAbertoEm(aberto ? null : pathname)}
-          className={`grid h-12 w-12 place-items-center text-ink lg:hidden ${pill}`}
+          className={`grid h-12 w-12 place-items-center text-ink xl:hidden ${pill}`}
           aria-expanded={aberto}
           aria-controls="menu-movel"
           aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
         >
           {aberto ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -77,7 +118,7 @@ function Header() {
           <motion.nav
             id="menu-movel"
             aria-label="Principal"
-            className="mx-3 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-xl lg:hidden"
+            className="mx-3 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-xl xl:hidden"
             initial={{ opacity: 0, y: reduce ? 0 : -motionTokens.distance.sm }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, transition: { duration: motionTokens.duration.fast } }}
